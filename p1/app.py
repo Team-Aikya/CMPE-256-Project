@@ -12,6 +12,7 @@ import streamlit as st  # noqa: E402
 
 from core.registry import STAGES  # noqa: E402
 from p1 import runner  # noqa: E402
+from recommender import recommend  # noqa: E402
 from p1.ui_text import alert_cards, alert_rows, clock, pretty, verdict  # noqa: E402
 
 STAGE_HELP = {"perception": "Finds and follows each fish", "behavior": "Checks how fish move",
@@ -25,6 +26,32 @@ def run_analysis(spec: str, real: set):
     out = os.path.join(tempfile.mkdtemp(prefix="aquawatch_out_"), clip.clip_id)
     paths = runner.write_outputs(clip, tracks, report, out)
     return {"clip": clip, "report": report, "paths": paths, "out": out}
+
+
+def show_advice(report):
+    plan = recommend(report)
+    if not plan.issues:
+        return
+    st.subheader("What you can do")
+    for label in plan.issues:
+        steps = plan.first_steps.get(label, [])
+        if steps:
+            with st.expander(f"First steps for: {pretty(label)}", expanded=label == plan.issues[0]):
+                st.markdown("\n".join(f"- {x}" for x in steps))
+    st.markdown("**Products that can help**")
+    cols = st.columns(min(3, max(1, len(plan.products))))
+    for i, r in enumerate(plan.products):
+        with cols[i % len(cols)].container(border=True):
+            st.markdown(f"**{r.product.name}**")
+            st.caption(r.product.description)
+            st.caption("Helps with: " + ", ".join(pretty(h) for h in r.helps_with))
+            if r.product.how_to:
+                st.caption("How to use: " + r.product.how_to)
+            if r.product.caution:
+                st.caption("⚠️ " + r.product.caution)
+            for store, url in r.links.items():
+                st.link_button(f"Find on {store}", url)
+    st.caption(plan.disclaimer)
 
 
 def show_result(res):
@@ -55,6 +82,7 @@ def show_result(res):
         if cards:
             st.caption("AquaWatch is a screening aid, not a veterinary diagnosis. If a fish looks unwell, "
                        "check water quality and ask an aquatic vet.")
+    show_advice(report)
     snaps = [f for f in report.findings if f.snapshot_path and os.path.isfile(os.path.join(out, f.snapshot_path))]
     if snaps:
         with st.expander("Close-ups of what was flagged"):

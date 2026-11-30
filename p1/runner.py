@@ -11,6 +11,7 @@ from core.orchestrator import Pipeline
 from core.registry import STAGES, Registry, RegistryError, RegistryMissing, make, parse_real
 from core.schemas import Clip, Report, TrackSet
 from p1.render import render_annotated
+from recommender import recommend
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -79,6 +80,9 @@ def write_outputs(clip: Clip, tracks: TrackSet, report: Report, out_dir: str) ->
     paths = {"report": os.path.join(out_dir, "report.json")}
     with open(paths["report"], "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=1)
+    paths["recommendations"] = os.path.join(out_dir, "recommendations.json")
+    with open(paths["recommendations"], "w", encoding="utf-8") as fh:
+        json.dump(recommend(report).to_dict(), fh, indent=1)
     paths["video"] = render_annotated(clip, tracks, report, os.path.join(out_dir, "annotated.mp4"))
     if os.path.isdir(snap_dir):
         paths["snapshots"] = snap_dir

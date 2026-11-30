@@ -81,6 +81,7 @@ def test_ui_smoke_with_mocks():
     at.button(key="analyze_sample").click().run()
     assert not at.exception
     assert any("possible issue" in e.value for e in list(at.warning) + list(at.error))
+    assert any("What you can do" in h.value for h in at.subheader)
 
 
 def test_ui_helpers_plain_language():
@@ -91,3 +92,11 @@ def test_ui_helpers_plain_language():
     assert ui_text.verdict(rep) == ("error", "2 possible issues found")
     cards = ui_text.alert_cards(rep)
     assert cards[0]["title"] == "Surface gasping (fish 2)" and cards[0]["tag"] == "Needs attention soon"
+
+
+def test_cli_writes_recommendations(tmp_path, capsys):
+    out = tmp_path / "o"
+    assert cli.main(["analyze", "seed:ich_white_spots", "--out", str(out), "--real", ""]) == 0
+    rec = json.load(open(out / "recommendations.json"))
+    assert rec["issues"] == ["white_spots"] and rec["products"][0]["links"]["Amazon"].startswith("https://")
+    assert "Suggested products" in capsys.readouterr().out
