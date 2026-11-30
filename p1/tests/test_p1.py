@@ -74,14 +74,15 @@ def test_real_available_reports_every_stage():
 
 def test_ui_smoke_with_mocks():
     at_mod = pytest.importorskip("streamlit.testing.v1")
+    os.environ["AQUAWATCH_OFFLINE"] = "1"
     at = at_mod.AppTest.from_file(os.path.join(ROOT, "p1", "app.py"), default_timeout=60).run()
     assert not at.exception
     at.toggle(key="use_mock").set_value(True).run()
     at.selectbox(key="sample").set_value("seed: mixed_sick_fish").run()
     at.button(key="analyze_sample").click().run()
     assert not at.exception
-    assert any("possible issue" in e.value for e in list(at.warning) + list(at.error))
-    assert any("What you can do" in h.value for h in at.subheader)
+    assert any("possible issue" in m.value for m in at.markdown)
+    assert any("What you can do" in m.value for m in at.markdown)
 
 
 def test_ui_helpers_plain_language():
@@ -98,5 +99,5 @@ def test_cli_writes_recommendations(tmp_path, capsys):
     out = tmp_path / "o"
     assert cli.main(["analyze", "seed:ich_white_spots", "--out", str(out), "--real", ""]) == 0
     rec = json.load(open(out / "recommendations.json"))
-    assert rec["issues"] == ["white_spots"] and rec["products"][0]["links"]["Amazon"].startswith("https://")
+    assert rec["issues"] == ["white_spots"] and rec["products"][0]["links"]["Search Amazon"].startswith("https://")
     assert "Suggested products" in capsys.readouterr().out

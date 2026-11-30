@@ -39,10 +39,15 @@ class Product:
     how_to: str = ""
     caution: str = ""
     query: str = ""
+    url: str = ""          # verified product page (optional; falls back to store searches)
+    image_url: str = ""    # verified product image (optional)
 
     def links(self) -> dict[str, str]:
+        """'View product' (if we have a verified page) first, then one search link per store."""
         q = quote_plus(self.query or self.name)
-        return {store: url.format(q=q) for store, url in STORES.items()}
+        out = {"View product": self.url} if self.url else {}
+        out.update({f"Search {store}": url.format(q=q) for store, url in STORES.items()})
+        return out
 
 
 @dataclass
@@ -56,7 +61,8 @@ class Recommendation:
         p = self.product
         return {"id": p.id, "name": p.name, "brand": p.brand, "category": p.category,
                 "description": p.description, "how_to": p.how_to, "caution": p.caution,
-                "score": round(self.score, 3), "helps_with": self.helps_with, "links": self.links}
+                "image_url": p.image_url, "score": round(self.score, 3), "helps_with": self.helps_with,
+                "links": self.links}
 
 
 @dataclass

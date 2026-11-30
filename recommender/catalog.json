@@ -42,65 +42,263 @@
   ]
  },
  "products": [
-  {"id": "test_kit", "name": "API Freshwater Master Test Kit", "brand": "API", "category": "test_kit",
+  {
+   "id": "test_kit",
+   "name": "API Freshwater Master Test Kit",
+   "brand": "API",
+   "category": "test_kit",
    "description": "Liquid tests for pH, ammonia, nitrite and nitrate. Most fish trouble starts with water quality.",
-   "treats": {"surface_gasping": 0.8, "erratic_swimming": 0.7, "lethargy": 0.6, "bottom_sitting": 0.6, "fin_damage": 0.5, "white_spots": 0.3, "fungus_patch": 0.3, "isolation": 0.2},
-   "how_to": "Test before and after every water change while a fish is unwell.", "caution": "", "query": "API Freshwater Master Test Kit"},
-  {"id": "water_conditioner", "name": "Seachem Prime water conditioner", "brand": "Seachem", "category": "water_care",
+   "treats": {
+    "surface_gasping": 0.8,
+    "erratic_swimming": 0.7,
+    "lethargy": 0.6,
+    "bottom_sitting": 0.6,
+    "fin_damage": 0.5,
+    "white_spots": 0.3,
+    "fungus_patch": 0.3,
+    "isolation": 0.2
+   },
+   "how_to": "Test before and after every water change while a fish is unwell.",
+   "caution": "",
+   "query": "API Freshwater Master Test Kit",
+   "url": "https://www.petsmart.com/fish/food-and-care/water-quality-testers/api-freshwater-aquarium-master-test-kit-for-ph-ammonia-nitrite-and-nitrate-2031130.html",
+   "image_url": "https://s7d2.scene7.com/is/image/PetSmart/2031130"
+  },
+  {
+   "id": "water_conditioner",
+   "name": "Seachem Prime water conditioner",
+   "brand": "Seachem",
+   "category": "water_care",
    "description": "Removes chlorine and chloramine and temporarily detoxifies ammonia and nitrite.",
-   "treats": {"surface_gasping": 0.6, "erratic_swimming": 0.6, "lethargy": 0.5, "bottom_sitting": 0.5, "fin_damage": 0.4},
-   "how_to": "Dose for the tank volume on the label with every water change.", "caution": "Overdosing can lower oxygen; follow the label.", "query": "Seachem Prime water conditioner"},
-  {"id": "air_pump", "name": "Aquarium air pump with air stone", "brand": "Tetra / Hygger", "category": "equipment",
+   "treats": {
+    "surface_gasping": 0.6,
+    "erratic_swimming": 0.6,
+    "lethargy": 0.5,
+    "bottom_sitting": 0.5,
+    "fin_damage": 0.4
+   },
+   "how_to": "Dose for the tank volume on the label with every water change.",
+   "caution": "Overdosing can lower oxygen; follow the label.",
+   "query": "Seachem Prime water conditioner",
+   "url": "https://www.petsmart.com/fish/food-and-care/water-care-and-conditioning/seachem-prime-aquarium-water-conditioner-chlorine-and-ammonia-detoxifier-5175404.html",
+   "image_url": "https://s7d2.scene7.com/is/image/PetSmart/5175404"
+  },
+  {
+   "id": "air_pump",
+   "name": "Tetra Whisper aquarium air pump",
+   "brand": "Tetra",
+   "category": "equipment",
    "description": "Adds oxygen and surface movement. The first fix for fish gasping at the surface.",
-   "treats": {"surface_gasping": 1.0, "lethargy": 0.2},
-   "how_to": "Size the pump to the tank volume and keep the pump above the water line or use a check valve.", "caution": "", "query": "aquarium air pump with air stone"},
-  {"id": "gravel_vac", "name": "Aquarium gravel vacuum / siphon", "brand": "Python / Hygger", "category": "equipment",
+   "treats": {
+    "surface_gasping": 1.0,
+    "lethargy": 0.2
+   },
+   "how_to": "Needs airline tubing and an air stone (sold separately). Keep the pump above the water line or use a check valve.",
+   "caution": "",
+   "query": "aquarium air pump with air stone",
+   "url": "https://www.petsmart.com/fish/filters-and-pumps/air-and-water-pumps/tetra-whisper-aquarium-air-pump-for-aquarium-aeration-5094981.html",
+   "image_url": "https://s7d2.scene7.com/is/image/PetSmart/5094981"
+  },
+  {
+   "id": "gravel_vac",
+   "name": "Python No Spill Clean & Fill aquarium cleaner",
+   "brand": "Python",
+   "category": "equipment",
    "description": "Makes partial water changes quick and removes waste from the substrate.",
-   "treats": {"surface_gasping": 0.5, "erratic_swimming": 0.4, "bottom_sitting": 0.4, "lethargy": 0.4},
-   "how_to": "Change 25 to 30% of the water, matching temperature.", "caution": "", "query": "aquarium gravel vacuum siphon"},
-  {"id": "bacteria_starter", "name": "API Quick Start (beneficial bacteria)", "brand": "API", "category": "water_care",
+   "treats": {
+    "surface_gasping": 0.5,
+    "erratic_swimming": 0.4,
+    "bottom_sitting": 0.4,
+    "lethargy": 0.4
+   },
+   "how_to": "Change 25 to 30% of the water, matching temperature.",
+   "caution": "",
+   "query": "aquarium gravel vacuum siphon",
+   "url": "https://www.petsmart.com/fish/maintenance-and-repair/vacuums/python-no-spill-clean-and-fill-system---aquarium-cleaning-tool-for-fish-tanks-71287.html",
+   "image_url": "https://s7d2.scene7.com/is/image/PetSmart/5329219"
+  },
+  {
+   "id": "bacteria_starter",
+   "name": "API Quick Start (beneficial bacteria)",
+   "brand": "API",
+   "category": "water_care",
    "description": "Adds nitrifying bacteria that break down ammonia and nitrite in new or recently disturbed tanks.",
-   "treats": {"erratic_swimming": 0.4, "surface_gasping": 0.4, "lethargy": 0.3},
-   "how_to": "Use after a filter change or when the test kit shows ammonia or nitrite.", "caution": "", "query": "API Quick Start nitrifying bacteria"},
-  {"id": "ich_med_1", "name": "API Super Ick Cure", "brand": "API", "category": "medication",
+   "treats": {
+    "erratic_swimming": 0.4,
+    "surface_gasping": 0.4,
+    "lethargy": 0.3
+   },
+   "how_to": "Use after a filter change or when the test kit shows ammonia or nitrite.",
+   "caution": "",
+   "query": "API Quick Start nitrifying bacteria",
+   "url": "https://www.petsmart.com/fish/food-and-care/water-care-and-conditioning/api-quick-start-for-aquarium-cycling-5175812.html",
+   "image_url": "https://s7d2.scene7.com/is/image/PetSmart/5175812"
+  },
+  {
+   "id": "ich_med_1",
+   "name": "API Super Ick Cure",
+   "brand": "API",
+   "category": "medication",
    "description": "Targets ich (white spot disease) in freshwater tanks.",
-   "treats": {"white_spots": 1.0},
-   "how_to": "Dose daily for the course on the label. Do not stop when the spots vanish.", "caution": "Remove activated carbon while dosing. Harmful to invertebrates; use with care for scaleless fish.", "query": "API Super Ick Cure"},
-  {"id": "ich_med_2", "name": "Kordon Rid-Ich Plus", "brand": "Kordon", "category": "medication",
+   "treats": {
+    "white_spots": 1.0
+   },
+   "how_to": "Dose daily for the course on the label. Do not stop when the spots vanish.",
+   "caution": "Remove activated carbon while dosing. Harmful to invertebrates; use with care for scaleless fish.",
+   "query": "API Super Ick Cure",
+   "url": "https://www.petsmart.com/fish/food-and-care/disease-treatment/api-liquid-super-ick-cure-ick-treatment-for-aquarium-fish-17971.html",
+   "image_url": "https://s7d2.scene7.com/is/image/PetSmart/5140800"
+  },
+  {
+   "id": "ich_med_2",
+   "name": "Kordon Rid-Ich Plus",
+   "brand": "Kordon",
+   "category": "medication",
    "description": "A common alternative ich treatment.",
-   "treats": {"white_spots": 0.9},
-   "how_to": "Follow the label dosing and course length.", "caution": "Remove activated carbon while dosing. Harmful to invertebrates.", "query": "Kordon Rid-Ich Plus"},
-  {"id": "aquarium_salt", "name": "API Aquarium Salt", "brand": "API", "category": "supplement",
+   "treats": {
+    "white_spots": 0.9
+   },
+   "how_to": "Follow the label dosing and course length.",
+   "caution": "Remove activated carbon while dosing. Harmful to invertebrates.",
+   "query": "Kordon Rid-Ich Plus",
+   "url": "https://www.petsmart.com/fish/food-and-care/disease-treatment/kordon-rid-ich-plus-treatment-44573.html",
+   "image_url": "https://s7d2.scene7.com/is/image/PetSmart/5271746"
+  },
+  {
+   "id": "aquarium_salt",
+   "name": "API Aquarium Salt",
+   "brand": "API",
+   "category": "supplement",
    "description": "Reduces stress and helps against some parasites and mild fungus in salt-tolerant freshwater fish.",
-   "treats": {"white_spots": 0.6, "fungus_patch": 0.5, "fin_damage": 0.4},
-   "how_to": "Dissolve first in a separate container; use the label dose.", "caution": "Not for scaleless fish, some tetras and live plants.", "query": "API Aquarium Salt freshwater"},
-  {"id": "heater", "name": "Adjustable aquarium heater", "brand": "Fluval / Cobalt", "category": "equipment",
+   "treats": {
+    "white_spots": 0.6,
+    "fungus_patch": 0.5,
+    "fin_damage": 0.4
+   },
+   "how_to": "Dissolve first in a separate container; use the label dose.",
+   "caution": "Not for scaleless fish, some tetras and live plants.",
+   "query": "API Aquarium Salt freshwater",
+   "url": "https://www.petsmart.com/fish/food-and-care/salt-water-aquarium-care/api-aquarium-salt-for-fish-tanks-18177.html",
+   "image_url": "https://s7d2.scene7.com/is/image/PetSmart/5142844"
+  },
+  {
+   "id": "heater",
+   "name": "Fluval M-Series submersible heater",
+   "brand": "Fluval",
+   "category": "equipment",
    "description": "Holds a steady temperature. A slightly higher temperature speeds up the ich life cycle so treatment works.",
-   "treats": {"white_spots": 0.5, "lethargy": 0.3, "bottom_sitting": 0.3},
-   "how_to": "Raise the temperature slowly (about 1 degree C per hour) and stay within the species' safe range.", "caution": "Match the wattage to the tank size.", "query": "adjustable aquarium heater"},
-  {"id": "fin_rot_med", "name": "API Fin & Body Cure", "brand": "API", "category": "medication",
+   "treats": {
+    "white_spots": 0.5,
+    "lethargy": 0.3,
+    "bottom_sitting": 0.3
+   },
+   "how_to": "Pick the wattage for your tank size. Raise the temperature slowly (about 1 degree C per hour) and stay within the species' safe range.",
+   "caution": "Match the wattage to the tank size.",
+   "query": "adjustable aquarium heater",
+   "url": "https://www.petsmart.com/fish/heating-and-lighting/heaters/fluval-m-series-submersible-heater-for-fish-tanks-58652.html",
+   "image_url": "https://s7d2.scene7.com/is/image/PetSmart/5301265"
+  },
+  {
+   "id": "fin_rot_med",
+   "name": "API Fin & Body Cure (powder)",
+   "brand": "API",
+   "category": "medication",
    "description": "Antibacterial treatment for fin rot and body infections.",
-   "treats": {"fin_damage": 1.0, "fungus_patch": 0.3},
-   "how_to": "Follow the label course, with water changes between doses.", "caution": "Remove activated carbon while dosing.", "query": "API Fin and Body Cure"},
-  {"id": "melafix", "name": "API Melafix", "brand": "API", "category": "medication",
+   "treats": {
+    "fin_damage": 1.0,
+    "fungus_patch": 0.3
+   },
+   "how_to": "Follow the label course, with water changes between doses.",
+   "caution": "Remove activated carbon while dosing.",
+   "query": "API Fin and Body Cure",
+   "url": "https://www.petsmart.com/fish/food-and-care/disease-treatment/api-fin-and-body-cure-powder-for-aquarium-fish-health-42678.html",
+   "image_url": "https://s7d2.scene7.com/is/image/PetSmart/5267173"
+  },
+  {
+   "id": "melafix",
+   "name": "API Melafix",
+   "brand": "API",
+   "category": "medication",
    "description": "A milder plant-based remedy that supports healing of torn fins and minor wounds.",
-   "treats": {"fin_damage": 0.6, "fungus_patch": 0.3},
-   "how_to": "Follow the label dosing.", "caution": "Can reduce oxygen at high doses; do not use with labyrinth fish like bettas if the label warns against it.", "query": "API Melafix"},
-  {"id": "fungus_med", "name": "API Fungus Cure", "brand": "API", "category": "medication",
-   "description": "Targets fungus on the body and fins.",
-   "treats": {"fungus_patch": 1.0, "fin_damage": 0.3},
-   "how_to": "Follow the label dosing and course.", "caution": "Remove activated carbon while dosing.", "query": "API Fungus Cure"},
-  {"id": "stress_coat", "name": "API Stress Coat", "brand": "API", "category": "water_care",
+   "treats": {
+    "fin_damage": 0.6,
+    "fungus_patch": 0.3
+   },
+   "how_to": "Follow the label dosing.",
+   "caution": "Can reduce oxygen at high doses; do not use with labyrinth fish like bettas if the label warns against it.",
+   "query": "API Melafix",
+   "url": "https://www.apifishcare.com/product/melafix/",
+   "image_url": "https://www.apifishcare.com/sites/apius/files/styles/social_media_facebook/public/product-images/unlquhyess5hzf5lqpb0.png.webp?h=1e66e246&itok=Sl9o0tj-"
+  },
+  {
+   "id": "fungus_med",
+   "name": "API Pimafix antifungal",
+   "brand": "API",
+   "category": "medication",
+   "description": "Plant-based antifungal remedy for fungus on the body and fins.",
+   "treats": {
+    "fungus_patch": 0.9,
+    "fin_damage": 0.3
+   },
+   "how_to": "Follow the label dosing and course.",
+   "caution": "Remove activated carbon while dosing. Can lower oxygen at high doses; add aeration.",
+   "query": "API Pimafix antifungal",
+   "url": "https://www.apifishcare.com/product/pimafix/",
+   "image_url": "https://www.apifishcare.com/sites/apius/files/styles/social_media_facebook/public/product-images/ro0v9z7gbrroncm9givo.png.webp?h=1e66e246&itok=KqAMbBxq"
+  },
+  {
+   "id": "stress_coat",
+   "name": "API Stress Coat",
+   "brand": "API",
+   "category": "water_care",
    "description": "Conditioner with a protective slime-coat aid for stressed or damaged fish.",
-   "treats": {"fin_damage": 0.5, "bottom_sitting": 0.3, "lethargy": 0.3},
-   "how_to": "Use with water changes.", "caution": "", "query": "API Stress Coat"},
-  {"id": "quarantine_tank", "name": "Quarantine / hospital tank (10 gal with sponge filter)", "brand": "Various", "category": "equipment",
+   "treats": {
+    "fin_damage": 0.5,
+    "bottom_sitting": 0.3,
+    "lethargy": 0.3
+   },
+   "how_to": "Use with water changes.",
+   "caution": "",
+   "query": "API Stress Coat",
+   "url": "https://www.apifishcare.com/product/stress-coat/",
+   "image_url": "https://www.apifishcare.com/sites/apius/files/styles/social_media_facebook/public/product-images/2a65b8efff80b2d3e0a1adbcb9788ac85aa9e4c5.png.webp?h=1e66e246&itok=5hQsa-11"
+  },
+  {
+   "id": "quarantine_tank",
+   "name": "Aqueon 10 gallon aquarium starter kit (use as a quarantine tank)",
+   "brand": "Aqueon",
+   "category": "equipment",
    "description": "A small separate tank to rest and treat a sick fish without medicating the whole display tank.",
-   "treats": {"white_spots": 0.4, "fungus_patch": 0.4, "fin_damage": 0.4, "isolation": 0.5, "lethargy": 0.3, "bottom_sitting": 0.3},
-   "how_to": "Cycle it with a seeded sponge filter and keep it bare and simple.", "caution": "", "query": "10 gallon aquarium kit sponge filter quarantine"},
-  {"id": "garlic_guard", "name": "Seachem GarlicGuard (appetite stimulant)", "brand": "Seachem", "category": "supplement",
+   "treats": {
+    "white_spots": 0.4,
+    "fungus_patch": 0.4,
+    "fin_damage": 0.4,
+    "isolation": 0.5,
+    "lethargy": 0.3,
+    "bottom_sitting": 0.3
+   },
+   "how_to": "Cycle it with a seeded sponge filter and keep it bare and simple.",
+   "caution": "",
+   "query": "10 gallon aquarium kit sponge filter quarantine",
+   "url": "https://www.aqueon.com/products/aquarium-starter-kits/smartclean-led-kit",
+   "image_url": "https://www.aqueon.com/-/media/project/oneweb/aqueon/us/products/starter-kit-w-smartclean/100552047_aq_ecom-kits_with-smartclean-internal-filter-(1).jpg"
+  },
+  {
+   "id": "garlic_guard",
+   "name": "Seachem GarlicGuard (appetite stimulant)",
+   "brand": "Seachem",
+   "category": "supplement",
    "description": "Soak food to tempt a fish that is not eating.",
-   "treats": {"lethargy": 0.3, "isolation": 0.3, "bottom_sitting": 0.2},
-   "how_to": "Soak food for a few minutes before feeding.", "caution": "", "query": "Seachem GarlicGuard"}
+   "treats": {
+    "lethargy": 0.3,
+    "isolation": 0.3,
+    "bottom_sitting": 0.2
+   },
+   "how_to": "Soak food for a few minutes before feeding.",
+   "caution": "",
+   "query": "Seachem GarlicGuard",
+   "url": "https://seachem.com/garlicguard.php",
+   "image_url": "https://seachem.com/img/product-images/garlicguard.jpg"
+  }
  ]
 }

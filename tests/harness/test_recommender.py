@@ -54,8 +54,8 @@ def test_list_is_capped_and_diverse():
 def test_links_are_store_searches_with_the_query():
     plan = recommend(Report("c", alerts=[A("white_spots")]))
     r = plan.products[0]
-    assert r.links["Amazon"] == "https://www.amazon.com/s?k=" + quote_plus(r.product.query)
-    assert r.links["Chewy"].startswith("https://www.chewy.com/s?query=")
+    assert r.links["Search Amazon"] == "https://www.amazon.com/s?k=" + quote_plus(r.product.query)
+    assert r.links["Search Chewy"].startswith("https://www.chewy.com/s?query=")
     json.dumps(plan.to_dict())  # serialisable
 
 
@@ -66,3 +66,12 @@ def test_unknown_label_and_bad_catalog(tmp_path):
                                              "treats": {"made_up": 1.0}}]}))
     with pytest.raises(ValueError):
         load_catalog(str(bad))
+
+
+def test_verified_urls_are_https_and_listed_first():
+    products, _, _ = load_catalog()
+    for p in products:
+        assert not p.url or p.url.startswith("https://"), p.id
+        assert not p.image_url or p.image_url.startswith("https://"), p.id
+        links = p.links()
+        assert (next(iter(links)) == "View product") == bool(p.url)

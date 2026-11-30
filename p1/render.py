@@ -77,7 +77,8 @@ def draw_frame(frame, t: float, index: _TrackIndex, alerts: list[Alert], duratio
         img = cv2.addWeighted(overlay, 0.6, img, 0.4, 0)
         max_chars = max(10, int(w / (13 * scale)))
         for i, a in enumerate(active):
-            msg = f"{a.severity.upper()}: {a.message or a.label}"
+            fish = f" (fish {', '.join(map(str, a.track_ids[:3]))})" if a.track_ids else ""
+            msg = f"{a.label.replace('_', ' ').capitalize()}{fish}"
             y = line_h * (i + 1) - 4
             cv2.rectangle(img, (4, y - line_h + 8), (10, y + 2), SEVERITY_COLOR.get(a.severity, BLUE), -1)
             cv2.putText(img, msg[:max_chars], (16, y), cv2.FONT_HERSHEY_SIMPLEX, scale * 0.6, (255, 255, 255), 1, cv2.LINE_AA)

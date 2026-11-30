@@ -28,7 +28,7 @@ def alert_cards(report):
     for a in report.alerts:
         icon, tag = SEV_TEXT.get(a.severity, ("", a.severity))
         fish = f" (fish {', '.join(map(str, a.track_ids))})" if a.track_ids else ""
-        rows.append({"icon": icon, "title": pretty(a.label) + fish, "tag": tag,
+        rows.append({"severity": a.severity, "icon": icon, "title": pretty(a.label) + fish, "tag": tag,
                      "when": f"{clock(a.t_start)} to {clock(a.t_end)}", "message": a.message,
                      "confidence": round(a.confidence, 2)})
     return rows
