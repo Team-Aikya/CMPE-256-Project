@@ -1,0 +1,4 @@
+# Shared dependencies (owner: P1). Members add THEIR extras only to pN/requirements.txt.
+numpy>=1.26
+opencv-python-headless>=4.9
+pytest>=8.0

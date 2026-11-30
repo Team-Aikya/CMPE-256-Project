@@ -1,0 +1,3 @@
+# P2 extras only (detection/tracking). Examples, add what you actually use:
+scipy>=1.11
+# ultralytics>=8.2

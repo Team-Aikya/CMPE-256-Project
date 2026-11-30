@@ -1,0 +1,174 @@
+{
+ "schema_version": "1.0",
+ "source": "fha_mtt+mixkit_aquarium",
+ "clips": [
+  {
+   "clip_id": "fha_949650_t60s",
+   "path": "resources/videos/fha_mtt/clips/fha_949650_t60s.mp4",
+   "description": "FHA-MTT recording 1745547949650, 60s to 90s, top-down tub view, cropped",
+   "labeled": false,
+   "expected": null,
+   "notes": "Top-down view: surface_gasping / bottom_sitting cannot be judged. Unlabeled until a human fills expected.",
+   "view": "top_down"
+  },
+  {
+   "clip_id": "fha_949650_t900s",
+   "path": "resources/videos/fha_mtt/clips/fha_949650_t900s.mp4",
+   "description": "FHA-MTT recording 1745547949650, 900s to 930s, top-down tub view, cropped",
+   "labeled": false,
+   "expected": null,
+   "notes": "Top-down view: surface_gasping / bottom_sitting cannot be judged. Unlabeled until a human fills expected.",
+   "view": "top_down"
+  },
+  {
+   "clip_id": "fha_350761_t60s",
+   "path": "resources/videos/fha_mtt/clips/fha_350761_t60s.mp4",
+   "description": "FHA-MTT recording 1745553350761, 60s to 90s, top-down tub view, cropped",
+   "labeled": false,
+   "expected": null,
+   "notes": "Top-down view: surface_gasping / bottom_sitting cannot be judged. Unlabeled until a human fills expected.",
+   "view": "top_down"
+  },
+  {
+   "clip_id": "fha_350761_t900s",
+   "path": "resources/videos/fha_mtt/clips/fha_350761_t900s.mp4",
+   "description": "FHA-MTT recording 1745553350761, 900s to 930s, top-down tub view, cropped",
+   "labeled": false,
+   "expected": null,
+   "notes": "Top-down view: surface_gasping / bottom_sitting cannot be judged. Unlabeled until a human fills expected.",
+   "view": "top_down"
+  },
+  {
+   "clip_id": "fha_751958_t60s",
+   "path": "resources/videos/fha_mtt/clips/fha_751958_t60s.mp4",
+   "description": "FHA-MTT recording 1745558751958, 60s to 90s, top-down tub view, cropped",
+   "labeled": false,
+   "expected": null,
+   "notes": "Top-down view: surface_gasping / bottom_sitting cannot be judged. Unlabeled until a human fills expected.",
+   "view": "top_down"
+  },
+  {
+   "clip_id": "fha_751958_t900s",
+   "path": "resources/videos/fha_mtt/clips/fha_751958_t900s.mp4",
+   "description": "FHA-MTT recording 1745558751958, 900s to 930s, top-down tub view, cropped",
+   "labeled": false,
+   "expected": null,
+   "notes": "Top-down view: surface_gasping / bottom_sitting cannot be judged. Unlabeled until a human fills expected.",
+   "view": "top_down"
+  },
+  {
+   "clip_id": "fha_152227_t60s",
+   "path": "resources/videos/fha_mtt/clips/fha_152227_t60s.mp4",
+   "description": "FHA-MTT recording 1745564152227, 60s to 90s, top-down tub view, cropped",
+   "labeled": false,
+   "expected": null,
+   "notes": "Top-down view: surface_gasping / bottom_sitting cannot be judged. Unlabeled until a human fills expected.",
+   "view": "top_down"
+  },
+  {
+   "clip_id": "fha_152227_t900s",
+   "path": "resources/videos/fha_mtt/clips/fha_152227_t900s.mp4",
+   "description": "FHA-MTT recording 1745564152227, 900s to 930s, top-down tub view, cropped",
+   "labeled": false,
+   "expected": null,
+   "notes": "Top-down view: surface_gasping / bottom_sitting cannot be judged. Unlabeled until a human fills expected.",
+   "view": "top_down"
+  },
+  {
+   "clip_id": "fha_552263_t60s",
+   "path": "resources/videos/fha_mtt/clips/fha_552263_t60s.mp4",
+   "description": "FHA-MTT recording 1745569552263, 60s to 90s, top-down tub view, cropped",
+   "labeled": false,
+   "expected": null,
+   "notes": "Top-down view: surface_gasping / bottom_sitting cannot be judged. Unlabeled until a human fills expected.",
+   "view": "top_down"
+  },
+  {
+   "clip_id": "fha_552263_t900s",
+   "path": "resources/videos/fha_mtt/clips/fha_552263_t900s.mp4",
+   "description": "FHA-MTT recording 1745569552263, 900s to 930s, top-down tub view, cropped",
+   "labeled": false,
+   "expected": null,
+   "notes": "Top-down view: surface_gasping / bottom_sitting cannot be judged. Unlabeled until a human fills expected.",
+   "view": "top_down"
+  },
+  {
+   "clip_id": "mixkit_10051",
+   "path": "resources/videos/mixkit_aquarium/clips/mixkit_10051.mp4",
+   "description": "Mixkit stock clip 10051: mixed community of large fish with rocks, many fish, busy. Side view, first 20s, downscaled.",
+   "view": "side",
+   "labeled": true,
+   "expected": {
+    "alert_labels": [],
+    "normal": true,
+    "windows": []
+   },
+   "notes": "Healthy-looking tank footage (checked by eye). Use for false-alarm checks only."
+  },
+  {
+   "clip_id": "mixkit_10274",
+   "path": "resources/videos/mixkit_aquarium/clips/mixkit_10274.mp4",
+   "description": "Mixkit stock clip 10274: single lionfish drifting in a dark tank. Side view, first 20s, downscaled.",
+   "view": "side",
+   "labeled": true,
+   "expected": {
+    "alert_labels": [],
+    "normal": true,
+    "windows": []
+   },
+   "notes": "Healthy-looking tank footage (checked by eye). Use for false-alarm checks only."
+  },
+  {
+   "clip_id": "mixkit_14490",
+   "path": "resources/videos/mixkit_aquarium/clips/mixkit_14490.mp4",
+   "description": "Mixkit stock clip 14490: planted tank with small guppy-like fish. Side view, first 20s, downscaled.",
+   "view": "side",
+   "labeled": true,
+   "expected": {
+    "alert_labels": [],
+    "normal": true,
+    "windows": []
+   },
+   "notes": "Healthy-looking tank footage (checked by eye). Use for false-alarm checks only."
+  },
+  {
+   "clip_id": "mixkit_17950",
+   "path": "resources/videos/mixkit_aquarium/clips/mixkit_17950.mp4",
+   "description": "Mixkit stock clip 17950: single lionfish in blue light. Side view, first 20s, downscaled.",
+   "view": "side",
+   "labeled": true,
+   "expected": {
+    "alert_labels": [],
+    "normal": true,
+    "windows": []
+   },
+   "notes": "Healthy-looking tank footage (checked by eye). Use for false-alarm checks only."
+  },
+  {
+   "clip_id": "mixkit_16153",
+   "path": "resources/videos/mixkit_aquarium/clips/mixkit_16153.mp4",
+   "description": "Mixkit stock clip 16153: lionfish close up in blue light. Side view, first 20s, downscaled.",
+   "view": "side",
+   "labeled": true,
+   "expected": {
+    "alert_labels": [],
+    "normal": true,
+    "windows": []
+   },
+   "notes": "Healthy-looking tank footage (checked by eye). Use for false-alarm checks only."
+  },
+  {
+   "clip_id": "mixkit_4021",
+   "path": "resources/videos/mixkit_aquarium/clips/mixkit_4021.mp4",
+   "description": "Mixkit stock clip 4021: piranhas and other fish in a planted tank. Side view, first 20s, downscaled.",
+   "view": "side",
+   "labeled": true,
+   "expected": {
+    "alert_labels": [],
+    "normal": true,
+    "windows": []
+   },
+   "notes": "Healthy-looking tank footage (checked by eye). Use for false-alarm checks only."
+  }
+ ]
+}

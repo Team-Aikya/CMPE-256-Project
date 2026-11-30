@@ -1,0 +1,2 @@
+# P1 extras only
+streamlit>=1.35

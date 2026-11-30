@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Secrets / local
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+
+# Generated data (never commit)
+data/*
+!data/.gitkeep
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+*.h5
+*.ckpt
+p*/weights/
+
+# resources/: commit the light files (docs, CSV, JSON, small images); ignore only the heavy ones
+resources/**/*.mp4
+resources/**/*.avi
+resources/**/*.mov
+resources/**/*.mkv
+resources/disease_images/
+resources/videos/
+resources/**/*.zip
+resources/**/*.rar
+resources/videos/**/extracted/
+resources/**/*.tar
+resources/**/*.tar.gz
+resources/**/*.7z
+resources/**/*.pt
+resources/**/*.pth
+resources/**/*.onnx
+resources/**/*.h5

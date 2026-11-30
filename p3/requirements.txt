@@ -1,0 +1,2 @@
+# P3 extras only (behavior rules + fusion). Examples, add what you actually use:
+# scipy>=1.11

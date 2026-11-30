@@ -1,0 +1,459 @@
+{
+ "schema_version": "1.0",
+ "clips": [
+  {
+   "description": "5 healthy fish, nothing abnormal (false-alarm check)",
+   "spec": {
+    "clip_id": "normal_baseline",
+    "seed": 1,
+    "fps": 5,
+    "duration_s": 12,
+    "width": 480,
+    "height": 360,
+    "fish": [
+     {
+      "id": 1,
+      "move": "normal"
+     },
+     {
+      "id": 2,
+      "move": "normal"
+     },
+     {
+      "id": 3,
+      "move": "normal"
+     },
+     {
+      "id": 4,
+      "move": "normal"
+     },
+     {
+      "id": 5,
+      "move": "normal"
+     }
+    ]
+   },
+   "expected": {
+    "findings": [],
+    "alert_labels": [],
+    "normal": true
+   }
+  },
+  {
+   "description": "one fish hangs at the surface",
+   "spec": {
+    "clip_id": "surface_gasping",
+    "seed": 2,
+    "fps": 5,
+    "duration_s": 12,
+    "width": 480,
+    "height": 360,
+    "fish": [
+     {
+      "id": 1,
+      "move": "normal"
+     },
+     {
+      "id": 2,
+      "move": "normal"
+     },
+     {
+      "id": 3,
+      "move": "normal"
+     },
+     {
+      "id": 4,
+      "move": "normal"
+     },
+     {
+      "id": 5,
+      "move": "surface"
+     }
+    ]
+   },
+   "expected": {
+    "findings": [
+     {
+      "kind": "behavior",
+      "label": "surface_gasping",
+      "track_id": 5
+     }
+    ],
+    "alert_labels": [
+     "surface_gasping"
+    ],
+    "normal": false
+   }
+  },
+  {
+   "description": "one fish sits motionless on the bottom",
+   "spec": {
+    "clip_id": "bottom_sitting",
+    "seed": 3,
+    "fps": 5,
+    "duration_s": 12,
+    "width": 480,
+    "height": 360,
+    "fish": [
+     {
+      "id": 1,
+      "move": "normal"
+     },
+     {
+      "id": 2,
+      "move": "normal"
+     },
+     {
+      "id": 3,
+      "move": "normal"
+     },
+     {
+      "id": 4,
+      "move": "normal"
+     },
+     {
+      "id": 5,
+      "move": "bottom"
+     }
+    ]
+   },
+   "expected": {
+    "findings": [
+     {
+      "kind": "behavior",
+      "label": "bottom_sitting",
+      "track_id": 5
+     }
+    ],
+    "alert_labels": [
+     "bottom_sitting"
+    ],
+    "normal": false
+   }
+  },
+  {
+   "description": "one fish barely moves in mid-water",
+   "spec": {
+    "clip_id": "lethargy",
+    "seed": 4,
+    "fps": 5,
+    "duration_s": 12,
+    "width": 480,
+    "height": 360,
+    "fish": [
+     {
+      "id": 1,
+      "move": "normal"
+     },
+     {
+      "id": 2,
+      "move": "normal"
+     },
+     {
+      "id": 3,
+      "move": "normal"
+     },
+     {
+      "id": 4,
+      "move": "normal"
+     },
+     {
+      "id": 5,
+      "move": "lethargic"
+     }
+    ]
+   },
+   "expected": {
+    "findings": [
+     {
+      "kind": "behavior",
+      "label": "lethargy",
+      "track_id": 5
+     }
+    ],
+    "alert_labels": [
+     "lethargy"
+    ],
+    "normal": false
+   }
+  },
+  {
+   "description": "one fish darts around erratically",
+   "spec": {
+    "clip_id": "erratic_swimming",
+    "seed": 5,
+    "fps": 5,
+    "duration_s": 12,
+    "width": 480,
+    "height": 360,
+    "fish": [
+     {
+      "id": 1,
+      "move": "normal"
+     },
+     {
+      "id": 2,
+      "move": "normal"
+     },
+     {
+      "id": 3,
+      "move": "normal"
+     },
+     {
+      "id": 4,
+      "move": "normal"
+     },
+     {
+      "id": 5,
+      "move": "erratic"
+     }
+    ]
+   },
+   "expected": {
+    "findings": [
+     {
+      "kind": "behavior",
+      "label": "erratic_swimming",
+      "track_id": 5
+     }
+    ],
+    "alert_labels": [
+     "erratic_swimming"
+    ],
+    "normal": false
+   }
+  },
+  {
+   "description": "one fish stays far from the group",
+   "spec": {
+    "clip_id": "isolation",
+    "seed": 6,
+    "fps": 5,
+    "duration_s": 12,
+    "width": 480,
+    "height": 360,
+    "fish": [
+     {
+      "id": 1,
+      "move": "normal"
+     },
+     {
+      "id": 2,
+      "move": "normal"
+     },
+     {
+      "id": 3,
+      "move": "normal"
+     },
+     {
+      "id": 4,
+      "move": "normal"
+     },
+     {
+      "id": 5,
+      "move": "isolated"
+     }
+    ]
+   },
+   "expected": {
+    "findings": [
+     {
+      "kind": "behavior",
+      "label": "isolation",
+      "track_id": 5
+     }
+    ],
+    "alert_labels": [
+     "isolation"
+    ],
+    "normal": false
+   }
+  },
+  {
+   "description": "one fish covered in white spots",
+   "spec": {
+    "clip_id": "ich_white_spots",
+    "seed": 7,
+    "fps": 5,
+    "duration_s": 12,
+    "width": 480,
+    "height": 360,
+    "fish": [
+     {
+      "id": 1,
+      "move": "normal"
+     },
+     {
+      "id": 2,
+      "move": "normal"
+     },
+     {
+      "id": 3,
+      "move": "normal",
+      "visual": [
+       "white_spots"
+      ]
+     },
+     {
+      "id": 4,
+      "move": "normal"
+     }
+    ]
+   },
+   "expected": {
+    "findings": [
+     {
+      "kind": "visual",
+      "label": "white_spots",
+      "track_id": 3
+     }
+    ],
+    "alert_labels": [
+     "white_spots"
+    ],
+    "normal": false
+   }
+  },
+  {
+   "description": "one fish with a torn tail",
+   "spec": {
+    "clip_id": "fin_damage",
+    "seed": 8,
+    "fps": 5,
+    "duration_s": 12,
+    "width": 480,
+    "height": 360,
+    "fish": [
+     {
+      "id": 1,
+      "move": "normal"
+     },
+     {
+      "id": 2,
+      "move": "normal",
+      "visual": [
+       "fin_damage"
+      ]
+     },
+     {
+      "id": 3,
+      "move": "normal"
+     },
+     {
+      "id": 4,
+      "move": "normal"
+     }
+    ]
+   },
+   "expected": {
+    "findings": [
+     {
+      "kind": "visual",
+      "label": "fin_damage",
+      "track_id": 2
+     }
+    ],
+    "alert_labels": [
+     "fin_damage"
+    ],
+    "normal": false
+   }
+  },
+  {
+   "description": "one fish with a cotton patch",
+   "spec": {
+    "clip_id": "fungus_patch",
+    "seed": 9,
+    "fps": 5,
+    "duration_s": 12,
+    "width": 480,
+    "height": 360,
+    "fish": [
+     {
+      "id": 1,
+      "move": "normal"
+     },
+     {
+      "id": 2,
+      "move": "normal"
+     },
+     {
+      "id": 3,
+      "move": "normal"
+     },
+     {
+      "id": 4,
+      "move": "normal",
+      "visual": [
+       "fungus_patch"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "findings": [
+     {
+      "kind": "visual",
+      "label": "fungus_patch",
+      "track_id": 4
+     }
+    ],
+    "alert_labels": [
+     "fungus_patch"
+    ],
+    "normal": false
+   }
+  },
+  {
+   "description": "one fish both lethargic and spotted (behavior + visual on the same track)",
+   "spec": {
+    "clip_id": "mixed_sick_fish",
+    "seed": 10,
+    "fps": 5,
+    "duration_s": 12,
+    "width": 480,
+    "height": 360,
+    "fish": [
+     {
+      "id": 1,
+      "move": "normal"
+     },
+     {
+      "id": 2,
+      "move": "normal"
+     },
+     {
+      "id": 3,
+      "move": "normal"
+     },
+     {
+      "id": 4,
+      "move": "lethargic",
+      "visual": [
+       "white_spots"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "findings": [
+     {
+      "kind": "behavior",
+      "label": "lethargy",
+      "track_id": 4
+     },
+     {
+      "kind": "visual",
+      "label": "white_spots",
+      "track_id": 4
+     }
+    ],
+    "alert_labels": [
+     "lethargy",
+     "white_spots"
+    ],
+    "normal": false
+   }
+  }
+ ]
+}

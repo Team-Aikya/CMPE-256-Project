@@ -1,0 +1,7 @@
+---
+description: Team rules for the AquaWatch repo
+alwaysApply: true
+---
+
+Read and follow `/AGENTS.md` at the repo root, which is the shared entry point for every agent.
+In short: read `COMMON.md`, then your member folder's `AGENTS.md` and `TODO.md`; if you do not know which member (P1-P4) the user is, ask them first.
