@@ -1,0 +1,15 @@
+.git
+.venv
+venv
+**/__pycache__
+.pytest_cache
+data/*
+resources/videos
+resources/disease_images
+**/*.mp4
+**/*.zip
+.env
+.env.*
+.DS_Store
+.vscode
+.idea
