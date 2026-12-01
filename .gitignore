@@ -43,3 +43,4 @@ resources/**/*.pt
 resources/**/*.pth
 resources/**/*.onnx
 resources/**/*.h5
+build/

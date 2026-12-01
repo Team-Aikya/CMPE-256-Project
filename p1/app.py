@@ -230,6 +230,8 @@ def main():
         clips = runner.available_clips()
         c1, c2 = st.columns([3, 1], vertical_alignment="bottom")
         choice = c1.selectbox("Sample video", list(clips), key="sample")
+        st.caption("Sample credits: top-down carp clips from FHA-MTT (Wang Bo, 2025, CC BY 4.0, zenodo.org/records/17518455); "
+                   "side-view tank clips from Mixkit (Mixkit License). The seed samples are synthetic.")
         if c2.button("Analyze sample", type="primary", key="analyze_sample", width="stretch"):
             spec = clips[choice]
 

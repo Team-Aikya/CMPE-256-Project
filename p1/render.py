@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import bisect
 import os
+import shutil
+import subprocess
 from typing import Optional
 
 import cv2
@@ -104,6 +106,26 @@ def _open_writer(path: str, fps: float, size: tuple):
     return None
 
 
+def _to_h264(path: str) -> None:
+    """Re-encode to H.264 so browsers can play it. Linux OpenCV wheels have no avc1 encoder and fall back to mp4v.
+    Best effort: needs ffmpeg on PATH; on any failure the original file is kept."""
+    ff = shutil.which("ffmpeg")
+    if not ff:
+        return
+    tmp = path + ".h264.mp4"
+    try:
+        r = subprocess.run([ff, "-y", "-loglevel", "error", "-i", path, "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                            "-preset", "veryfast", "-movflags", "+faststart", "-an", tmp],
+                           capture_output=True, timeout=180)
+        if r.returncode == 0 and os.path.getsize(tmp) > 0:
+            os.replace(tmp, path)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
+
 def render_annotated(clip: Clip, tracks: TrackSet, report: Report, out_path: str) -> str:
     """Write the annotated mp4 and return its path; return "" if the clip has no readable frames."""
     index = _TrackIndex(tracks)
@@ -121,4 +143,6 @@ def render_annotated(clip: Clip, tracks: TrackSet, report: Report, out_path: str
         n += 1
     if writer is not None:
         writer.release()
+    if n:
+        _to_h264(out_path)
     return out_path if n else ""

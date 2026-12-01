@@ -1,13 +1,13 @@
 # AquaWatch: one image, two entry points (Streamlit UI on 8501, REST API on 8000).
 #   docker build -t aquawatch .
 #   docker run -p 8501:8501 aquawatch                                   # UI
-#   docker run -p 8000:8000 aquawatch uvicorn api.server:app --host 0.0.0.0 --port 8000   # API
+#   docker run -p 8000:8000 -e SERVICE=api aquawatch                   # API (honors $PORT too)
 # Optional: mount trained P4 weights with  -v "$PWD/p4/weights:/app/p4/weights:ro"
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
-RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 ffmpeg && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 
 COPY requirements.txt ./
@@ -24,5 +24,6 @@ RUN useradd -m app && mkdir -p data && chown -R app /app
 USER app
 
 EXPOSE 8501 8000
-HEALTHCHECK CMD python -c "import urllib.request as u; u.urlopen('http://localhost:8501/_stcore/health')" || exit 1
-CMD ["streamlit", "run", "p1/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+ENV SERVICE=ui
+HEALTHCHECK --start-period=20s CMD python -c "import os,urllib.request as u; p=os.environ.get('PORT') or ('8000' if os.environ.get('SERVICE')=='api' else '8501'); u.urlopen('http://localhost:%s/%s' % (p, 'health' if os.environ.get('SERVICE')=='api' else '_stcore/health'))" || exit 1
+CMD ["sh", "deploy/entrypoint.sh"]
