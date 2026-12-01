@@ -8,12 +8,12 @@ PY     := $(VENV)/bin/python
 endif
 MEMBER ?= p1
 
-.PHONY: setup test-harness test-p1 test-p2 test-p3 test-p4 test-integration test-all eval fixtures questions clean
+.PHONY: setup test-harness test-p1 test-p2 test-p3 test-p4 test-integration test-all eval fixtures questions clean api test-api autotune feedback-retune docker
 
 setup:
 	test -x $(PY) || $(SYS_PY) -m venv $(VENV)   # override the interpreter with: make setup SYS_PY=/path/to/python
 	$(PY) -m pip install --upgrade pip
-	$(PY) -m pip install -r requirements.txt $(foreach m,p1 p2 p3 p4,-r $(m)/requirements.txt)
+	$(PY) -m pip install -r requirements.txt $(foreach m,p1 p2 p3 p4,-r $(m)/requirements.txt) -r api/requirements.txt
 	@echo "setup done. Next: make test-harness"
 
 test-harness:
@@ -36,6 +36,22 @@ fixtures:
 
 questions:
 	@$(PY) scripts/questions.py $(MEMBER)
+
+# Report deliverables (docs/deliverables.md)
+api:
+	$(PY) -m uvicorn api.server:app --port 8000
+
+test-api:
+	$(PY) -m pytest -q api/tests p3/tests/test_autotune.py
+
+autotune:
+	$(PY) -m p3.autotune
+
+feedback-retune:
+	$(PY) -m p3.feedback
+
+docker:
+	docker compose up --build
 
 clean:
 	rm -rf .pytest_cache data/scorecard.* data/snapshots
