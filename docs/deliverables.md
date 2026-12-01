@@ -42,9 +42,24 @@ One image, two entry points (`Dockerfile`). `docker-compose.yml` runs both and m
 model is gitignored) and `data/feedback` (so feedback survives restarts). Verified locally: the API container ran
 the full real pipeline on `seed:fin_damage`; the UI container answered its health check.
 
-Cloud: the same image runs on any container host (Google Cloud Run, AWS App Runner, Render, Azure Container Apps).
-Example for Cloud Run: `gcloud run deploy aquawatch --source . --port 8501`. Not deployed yet (needs a team cloud
-account); bake `p4/weights/model.joblib` into the image or mount it from storage.
+Cloud: the same image runs on any container host. `deploy/entrypoint.sh` picks the service from `SERVICE`
+(`ui` default, `api`) and listens on `$PORT` (set by Cloud Run, App Runner, Render, Fly), so nothing is hard-coded.
+
+```bash
+docker buildx build --platform linux/amd64 -t aquawatch .                 # amd64 for the cloud (Apple Silicon builds arm64 by default)
+docker run -e PORT=8080 -p 8080:8080 aquawatch                            # UI
+docker run -e SERVICE=api -e PORT=8090 -p 8090:8090 aquawatch             # API
+PROJECT=<gcp-project> REGION=us-central1 sh deploy/cloudrun.sh            # both services on Cloud Run
+```
+
+Verified locally on 2026-11-30 with the amd64 image: both containers healthy on custom ports; `POST /analyze` on
+`seed:ich_white_spots` returned `white_spots` and the Ick products with all four real stages loaded.
+
+Settings used on Cloud Run: 2 GiB / 2 vCPU, timeout 300 s, max 1 instance (the API keeps the last report per clip in
+memory and the feedback file is local, so one instance keeps both consistent), upload limit 30 MB (Cloud Run HTTP/1
+caps request bodies at 32 MB). Without `p4/weights/model.joblib` the disease stage falls back to the baseline
+classifier; copy the file in before building to bake the trained model in. Feedback is lost when the instance
+restarts (fine for a demo). The service is public and has no auth; the product images are fetched on first use.
 
 ## AutoML, k-fold CV, HPC, interpretability (`make autotune`)
 
