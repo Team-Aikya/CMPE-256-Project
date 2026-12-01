@@ -25,4 +25,6 @@ fi
 # let the clips into the image
 grep -v -E '^(resources/videos|\*\*/\*\.mp4)$' .dockerignore > "$OUT/.dockerignore"
 echo '**/*.zip' >> "$OUT/.dockerignore"; echo 'resources/videos/*/extracted' >> "$OUT/.dockerignore"
+# Hugging Face Space settings (ignored everywhere else): Docker Space, UI on 8501
+{ printf -- '---\ntitle: AquaWatch\nemoji: 🐟\ncolorFrom: blue\ncolorTo: green\nsdk: docker\napp_port: 8501\npinned: false\n---\n\n'; cat "$OUT/README.md"; } > "$OUT/README.tmp" && mv "$OUT/README.tmp" "$OUT/README.md"
 echo "staged $OUT: $(find "$OUT/resources/videos" -name '*.mp4' 2>/dev/null | wc -l | tr -d ' ') clips, model: $([ -f "$OUT/p4/weights/model.joblib" ] && echo yes || echo no)"
