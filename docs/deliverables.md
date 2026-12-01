@@ -55,6 +55,12 @@ PROJECT=<gcp-project> REGION=us-central1 sh deploy/cloudrun.sh            # both
 Verified locally on 2026-11-30 with the amd64 image: both containers healthy on custom ports; `POST /analyze` on
 `seed:ich_white_spots` returned `white_spots` and the Ick products with all four real stages loaded.
 
+Real clips on the hosted site: `sh deploy/stage.sh build/space` assembles a build folder with the 10 FHA-MTT and 6 Mixkit
+clips (38 MB, from `resources/videos/*/clips`) plus the model if present, with a `.dockerignore` that lets them in. Build or
+push that folder instead of the repo root. Verified: the amd64 image listed 26 samples (10 seed + 16 real) and analyzed
+`real:mixkit_10274`. FHA-MTT is CC BY 4.0 (credit is shown in the sample tab). Mixkit clips may be used in a project but not
+redistributed on their own, so use a **private** repo/Space for them, or `--no-mixkit` for a public one.
+
 Settings used on Cloud Run: 2 GiB / 2 vCPU, timeout 300 s, max 1 instance (the API keeps the last report per clip in
 memory and the feedback file is local, so one instance keeps both consistent), upload limit 30 MB (Cloud Run HTTP/1
 caps request bodies at 32 MB). Without `p4/weights/model.joblib` the disease stage falls back to the baseline
