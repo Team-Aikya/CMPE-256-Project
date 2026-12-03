@@ -37,9 +37,19 @@ class _State:
 
 
 class FishTracker:
-    def __init__(self, max_gap: int = config.MAX_GAP, min_track_len: int = config.MIN_TRACK_LEN) -> None:
+    def __init__(self, max_gap: int = config.MAX_GAP, min_track_len: int = config.MIN_TRACK_LEN,
+                 strong_short_conf: float | None = None,
+                 strong_short_area: float = 0.0,
+                 max_interpolation_jump: float | None = None,
+                 strong_ambiguous_conf: float | None = None,
+                 strong_ambiguous_area: float = 0.0) -> None:
         self.max_gap = max(0, int(max_gap))
         self.min_track_len = max(1, int(min_track_len))
+        self.strong_short_conf = strong_short_conf
+        self.strong_short_area = strong_short_area
+        self.max_interpolation_jump = max_interpolation_jump
+        self.strong_ambiguous_conf = strong_ambiguous_conf
+        self.strong_ambiguous_area = strong_ambiguous_area
         self._states: list[_State] = []
         self._next_id = 1
         self._frames: list[tuple[int, float]] = []
@@ -51,8 +61,10 @@ class FishTracker:
             return False
         areas = [(s.last.x2 - s.last.x1) * (s.last.y2 - s.last.y1)
                  for s in active if s.last is not None and s.missed <= 1]
+        area_ratio = (config.AMBIGUOUS_AREA_RATIO if det.conf > config.AMBIGUOUS_LOW_CONF_MAX
+                      else config.AMBIGUOUS_LOW_CONF_AREA_RATIO)
         if not areas or (det.x2 - det.x1) * (det.y2 - det.y1) < \
-                config.AMBIGUOUS_AREA_RATIO * sorted(areas)[len(areas) // 2]:
+                area_ratio * sorted(areas)[len(areas) // 2]:
             return False
         inside = 0
         margin = config.AMBIGUOUS_MARGIN
@@ -79,7 +91,13 @@ class FishTracker:
                 return
             self._frames.append((frame_idx, t))
             active = [s for s in self._states if not s.closed]
-            dets = [det for det in dets if not self._ambiguous_merged_box(det, active, frame_idx)]
+            # A strong, large model box may be one foreground fish crossing
+            # two tracks. Preserve that observation; discard weak merges.
+            dets = [det for det in dets if (
+                self.strong_ambiguous_conf is not None and
+                det.conf >= self.strong_ambiguous_conf and
+                (det.x2 - det.x1) * (det.y2 - det.y1) >= self.strong_ambiguous_area
+            ) or not self._ambiguous_merged_box(det, active, frame_idx)]
             costs: list[list[float]] = []
             for si, state in enumerate(active):
                 if state.last is None:
@@ -160,7 +178,14 @@ class FishTracker:
         out: list[FishTrack] = []
         for state in self._states:
             if len(state.boxes) < self.min_track_len:
-                continue
+                # Keep a nearly long-enough, clearly large fish when a busy
+                # scene briefly occludes it. Short weak clutter stays out.
+                if (self.strong_short_conf is None or
+                        len(state.boxes) < self.min_track_len - 1 or
+                        not any(b.conf >= self.strong_short_conf and
+                                b.w * b.h >= self.strong_short_area
+                                for b in state.boxes)):
+                    continue
             boxes = self._interpolate(state.boxes)
             out.append(FishTrack(state.track_id, boxes, {"detector": "classical"}))
         return out
@@ -174,7 +199,10 @@ class FishTracker:
             gap = b.frame_idx - a.frame_idx
             missing = [(idx, timestamp) for idx, timestamp in self._frames
                        if a.frame_idx < idx < b.frame_idx]
-            if len(missing) <= self.max_gap:
+            jump = math.hypot(a.cx - b.cx, a.cy - b.cy)
+            if (len(missing) <= self.max_gap and
+                    (self.max_interpolation_jump is None or
+                     jump <= self.max_interpolation_jump)):
                 for idx, timestamp in missing:
                     j = idx - a.frame_idx
                     u = j / gap

@@ -36,7 +36,7 @@
   - Files: `p2/perception.py`.
   - Behavior: iterate frames with the stride, detect, track, convert to `TrackSet` with meta. Wrap the whole body so any internal error returns an empty valid `TrackSet` (log the message into `meta["error"]`). Re-number track ids from 1. Clamp boxes to [0,1].
   - Acceptance: `STRICT=1 make test-p2` green; `make test-integration MEMBER=p2` green; `REAL=perception make eval` runs without stage errors.
-- [x] **P2-06** Real-video robustness
+- [x] **P2-06** Real-video robustness (all 16 local real clips run; known accuracy limits in `p2/LIMITS.md`)
   - Files: `p2/config.py`, `p2/detector.py`, tests as needed (use small synthetic perturbations; do not commit videos).
   - Behavior: handle water-surface glare/reflections, plants/decoration (static clutter should be ignored), lighting change (slow), camera noise, different resolutions/fps, vertical videos, a video with no fish (return empty). Document known failure modes in `p2/LIMITS.md`.
   - Acceptance: run on every real clip P1 provides in `resources/videos/`; write `data/p2/tracking.md` with per-clip track count, mean track length, and 3 hand-checked screenshots described in text. No exceptions on any file.
