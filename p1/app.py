@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 import streamlit as st  # noqa: E402
 
 from core.registry import STAGES  # noqa: E402
-from p1 import runner  # noqa: E402
+from p1 import feedback, runner  # noqa: E402
 from p1.ui_text import alert_cards, alert_rows, clock, pretty, verdict  # noqa: E402
 from recommender import recommend  # noqa: E402
 from recommender.images import get_image  # noqa: E402
@@ -75,6 +75,25 @@ def show_verdict(report, clip):
         st.warning("Part of the analysis could not run, so this result may be incomplete.")
 
 
+def feedback_buttons(report, i):
+    """Active-learning loop: ask the user whether this alert is right; answers feed p3.feedback re-tuning."""
+    key = f"fb_{report.clip_id}_{i}"
+    done = st.session_state.setdefault("feedback_done", {})
+    if key in done:
+        st.caption(f"Thanks, you marked this as {'right' if done[key] else 'wrong'}.")
+        return
+    st.caption("Is this right?")
+    b1, b2, _ = st.columns([1, 1, 2])
+    for col, correct, text in ((b1, True, "👍 Yes"), (b2, False, "👎 No")):
+        if col.button(text, key=f"{key}_{correct}"):
+            try:
+                feedback.record(report, i, correct, source="ui")
+                done[key] = correct
+            except OSError as e:
+                st.warning(f"Could not save feedback: {e}")
+            st.rerun()
+
+
 def show_findings(report):
     cards = alert_cards(report)
     if not cards:
@@ -82,13 +101,14 @@ def show_findings(report):
         st.success("Nothing abnormal was detected.")
         return
     st.markdown("#### Findings")
-    for c in cards[:MAX_CARDS]:
+    for i, c in enumerate(cards[:MAX_CARDS]):
         with st.container(border=True):
             st.markdown(f'<span class="sev {c["severity"]}">{c["tag"]}</span>'
                         f'<div class="finding-title">{c["icon"]} {c["title"]}</div>'
                         f'<div class="muted">{c["when"]}</div>', unsafe_allow_html=True)
             if c["message"]:
                 st.caption(c["message"])
+            feedback_buttons(report, i)
     if len(cards) > MAX_CARDS:
         with st.expander(f"Show {len(cards) - MAX_CARDS} more"):
             for c in cards[MAX_CARDS:]:
@@ -210,6 +230,8 @@ def main():
         clips = runner.available_clips()
         c1, c2 = st.columns([3, 1], vertical_alignment="bottom")
         choice = c1.selectbox("Sample video", list(clips), key="sample")
+        st.caption("Sample credits: top-down carp clips from FHA-MTT (Wang Bo, 2025, CC BY 4.0, zenodo.org/records/17518455); "
+                   "side-view tank clips from Mixkit (Mixkit License). The seed samples are synthetic.")
         if c2.button("Analyze sample", type="primary", key="analyze_sample", width="stretch"):
             spec = clips[choice]
 

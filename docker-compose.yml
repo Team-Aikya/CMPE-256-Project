@@ -1,0 +1,17 @@
+# docker compose up --build   ->  UI http://localhost:8501   API http://localhost:8000/docs
+services:
+  ui:
+    build: .
+    ports: ["8501:8501"]
+    volumes:
+      - ./p4/weights:/app/p4/weights:ro      # trained P4 model (optional)
+      - ./data/feedback:/app/data/feedback   # keep user feedback across restarts
+  api:
+    build: .
+    environment: {SERVICE: api}
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+    volumes:
+      - ./p4/weights:/app/p4/weights:ro
+      - ./data/feedback:/app/data/feedback
