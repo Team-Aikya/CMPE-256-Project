@@ -1,5 +1,7 @@
 # AquaWatch: aquarium fish health screening, with a recommender (CMPE 256)
 
+**[Read the full project report (PDF)](docs/report/AquaWatch_Project_Report.pdf)**
+
 Upload a video of an aquarium and AquaWatch tracks the fish, flags signs of stress or disease, and then tells you
 what to do about it: first steps plus product suggestions with store links.
 
