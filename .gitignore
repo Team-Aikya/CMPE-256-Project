@@ -44,4 +44,3 @@ resources/**/*.pth
 resources/**/*.onnx
 resources/**/*.h5
 build/
-runs/
