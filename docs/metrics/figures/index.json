@@ -1,0 +1,46 @@
+{
+ "01_per_class_prf.png": {
+  "caption": "Per-class precision, recall and F1 of the HistGradientBoosting classifier on the 279 held-out fish, next to the untrained classical baseline.",
+  "source": "recorded by P4 (docs/metrics/recorded_metrics.json)"
+ },
+ "02_model_selection.png": {
+  "caption": "Left: three model families compared on the validation split. Right: 5-fold stratified cross-validation without augmentation, which shows the variance and the minority-class weakness when training data is scarce.",
+  "source": "recorded by P4 (docs/metrics/recorded_metrics.json)"
+ },
+ "03_permutation_importance.png": {
+  "caption": "How much each hand-built feature group matters per label. The large 'Aspect and size' value for fungus_patch exposed a dataset shortcut (framing) rather than disease evidence.",
+  "source": "recorded by P4 (docs/metrics/recorded_metrics.json)"
+ },
+ "04_dataset_splits.png": {
+  "caption": "Leak-free 70/15/15 split by source group (2,373 / 279 / 279) and the class imbalance that motivates class-balanced training and logit-bias calibration.",
+  "source": "recorded by P4 (docs/metrics/recorded_metrics.json)"
+ },
+ "05_false_alarm_reduction.png": {
+  "caption": "Alerts raised on footage that should be clean, before and after the P3 and P4 real-clip guards.",
+  "source": "recorded by P4 (docs/metrics/recorded_metrics.json)"
+ },
+ "06_stage_ablation.png": {
+  "caption": "Ablation over which pipeline stages are real. Making P3 real costs one seed label (erratic swimming) and adds false alarms on real clips; P4 adds none after the guards.",
+  "source": "measured in this repo (scripts/run_ablations.py)"
+ },
+ "07_duration_tradeoff.png": {
+  "caption": "A longer minimum track length removes false alarms from tracker fragments on real clips but eventually drops genuine short tracks.",
+  "source": "measured in this repo (scripts/run_ablations.py)"
+ },
+ "08_confidence_threshold.png": {
+  "caption": "Raising the reporting threshold trades recall on seed clips for fewer false alarms.",
+  "source": "measured in this repo (scripts/run_ablations.py)"
+ },
+ "09_p4_guards.png": {
+  "caption": "Visual alerts raised on the 16 real clips (none known to show disease) under different P4 guard settings.",
+  "source": "measured in this repo (scripts/run_ablations.py)"
+ },
+ "10_view_awareness.png": {
+  "caption": "Surface-gasping and bottom-sitting need a side view; from a top-down camera they are meaningless, so P3 disables them for top-down clips. Without that, 15 impossible depth alerts appear.",
+  "source": "measured in this repo (scripts/run_ablations.py)"
+ },
+ "11_p3_autotune.png": {
+  "caption": "P3 rule tuning: permutation importance of motion features, 5-fold grouped cross-validation of shipped vs tuned thresholds, and parallel search speed-up.",
+  "source": "measured in this repo (make autotune)"
+ }
+}

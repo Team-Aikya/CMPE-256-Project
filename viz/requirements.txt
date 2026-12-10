@@ -1,0 +1,4 @@
+# Metric figures and dashboards (not needed to run the app; the Docker image skips this)
+matplotlib>=3.8
+tensorboardX>=2.6
+tensorboard>=2.16
