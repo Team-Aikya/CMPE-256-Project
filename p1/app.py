@@ -12,7 +12,6 @@ import streamlit as st  # noqa: E402
 
 from core.registry import STAGES  # noqa: E402
 from p1 import feedback, runner  # noqa: E402
-from p1 import model_info
 from p1.ui_text import alert_cards, alert_rows, clock, pretty, verdict  # noqa: E402
 from recommender import recommend  # noqa: E402
 from recommender.images import get_image  # noqa: E402
@@ -194,37 +193,6 @@ def show_result(res):
             st.error("; ".join(report.errors))
 
 
-def show_model_info():
-    """Technical tab: inputs/outputs, metrics, why each parameter was chosen, and the experiment figures."""
-    st.markdown("#### How the model works and how well it does")
-    st.caption("For graders and engineers. The owner-facing results are on the other tabs.")
-    sub_io, sub_why, sub_res = st.tabs(["Inputs, outputs, metrics", "Why these parameters", "Results and experiments"])
-    with sub_io:
-        st.markdown("**Inputs and outputs**")
-        st.table({"": [a for a, _ in model_info.IO_ROWS], "What": [b for _, b in model_info.IO_ROWS]})
-        st.markdown("**Key metrics and what they mean**")
-        st.table({"Metric": [a for a, _ in model_info.METRIC_ROWS], "Meaning": [b for _, b in model_info.METRIC_ROWS]})
-    with sub_why:
-        st.markdown("**Loss, activation, normalization, augmentation and the other choices**")
-        st.table({"Choice": [r[0] for r in model_info.PARAM_ROWS], "What we use": [r[1] for r in model_info.PARAM_ROWS],
-                  "Why": [r[2] for r in model_info.PARAM_ROWS]})
-    with sub_res:
-        st.info(model_info.RECORDED)
-        idx = model_info.figure_index()
-        for name in model_info.CLASSIFIER_FIGURES:
-            path = model_info.figure_path(name)
-            if path:
-                st.image(path, caption=idx.get(name, {}).get("caption", name), width="stretch")
-        st.markdown("**Experiments run in this repository** (`python scripts/run_ablations.py`)")
-        for title, what, name in model_info.EXPERIMENT_ROWS:
-            path = model_info.figure_path(name)
-            if path:
-                st.markdown(f"*{title}:* {what}")
-                st.image(path, caption=idx.get(name, {}).get("caption", name), width="stretch")
-        if not any(model_info.figure_path(n) for n in model_info.CLASSIFIER_FIGURES):
-            st.warning("No figures found. Run `make metrics` to draw them.")
-
-
 def main():
     st.set_page_config(page_title="AquaWatch", page_icon="🐟", layout="wide", initial_sidebar_state="collapsed")
     st.markdown(CSS, unsafe_allow_html=True)
@@ -246,7 +214,7 @@ def main():
     real = set() if use_mock else picked
 
     spec = None
-    tab_up, tab_sample, tab_model = st.tabs(["📤 Upload a video", "🎬 Try a sample", "📊 Model & metrics"])
+    tab_up, tab_sample = st.tabs(["📤 Upload a video", "🎬 Try a sample"])
     with tab_up:
         up = st.file_uploader("Choose a video of your tank", type=["mp4", "mov", "avi", "mkv"], key="upload",
                               label_visibility="collapsed")
@@ -266,8 +234,6 @@ def main():
                    "side-view tank clips from Mixkit (Mixkit License). The seed samples are synthetic.")
         if c2.button("Analyze sample", type="primary", key="analyze_sample", width="stretch"):
             spec = clips[choice]
-    with tab_model:
-        show_model_info()
 
     if spec:
         try:
