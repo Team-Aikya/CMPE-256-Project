@@ -12,6 +12,11 @@ what to do about it: first steps plus product suggestions with store links.
 
 It is a screening aid, not a veterinary diagnosis. Everything runs offline on a laptop CPU: no GPU, no API keys, no LLM.
 
+**Course submission:** [paper](docs/paper/AquaWatch_Paper.pdf) ·
+[slide deck](docs/presentation/AquaWatch_Deck.pptx) · [presentation script](docs/presentation_script.pdf) ·
+[CRISP-DM](docs/methodology/CRISP-DM.md) · [metrics and figures](docs/metrics/README.md) ·
+[rubric to file map](docs/SUBMISSION.md) · [retraining guide](docs/RETRAIN.md)
+
 > The full project report (rubric write-up, measurements, limitations) is in
 > [`docs/report/AquaWatch_Project_Report.pdf`](docs/report/AquaWatch_Project_Report.pdf). It was written for the
 > original CMPE 255 version of the project; this repository adds the recommender, REST API, Docker and deployment tooling.
@@ -128,6 +133,21 @@ make test-api                     # REST API + autotune tests
 make eval                         # scorecard -> data/scorecard.md and .json (REAL=all for real stages)
 make autotune                     # 5-fold CV + random-search threshold tuning + HPC timing (P3)
 ```
+
+## Metrics, ablations and dashboards
+
+```bash
+make ablations      # 32 ablation runs over the real pipeline -> data/ablations.json
+make metrics        # regenerate docs/metrics/figures/*.png (13 figures when test predictions exist)
+make tensorboard    # logs to runs/aquawatch and serves http://localhost:6006
+make retrain-prep   # check datasets before retraining (see docs/RETRAIN.md)
+```
+
+The web app has a **Model & metrics** tab (inputs/outputs, key metrics, why each parameter was chosen, results).
+Classifier numbers are *recorded* from the P4 training run; ablation and tuning numbers are *measured* here.
+Confusion matrix, ROC and PR curves need the disease datasets: run `make p4-curves` after `make retrain`.
+CI (`.github/workflows/ci.yml`) runs tests and a Docker smoke test; `pipeline.yml` is the manual/weekly
+production pipeline (tests, eval, autotune, ablations, figures, TensorBoard logs).
 
 ## Recommender: what to do about the fish
 
